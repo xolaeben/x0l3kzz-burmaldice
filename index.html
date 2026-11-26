@@ -231,7 +231,8 @@ body.custom{background:var(--custom-bg,#65dce8)}
  justify-content:center;
  padding:15px;
 }
-  .modal-content{
+
+ .modal-content{
  background:#20183e;
  border:1px solid #65dce866;
  border-radius:20px;
@@ -578,14 +579,14 @@ const colors=[
 
 const dice=[...document.querySelectorAll(".die")];
 
-let history=[];
+let rollHistory=[];
 let rolling=false;
 let goldActive=false;
 let goldTimer=null;
 let audioContext=null;
 let musicTimer=null;
 let musicIndex=0;
-  function getAudio(){
+ function getAudio(){
  if(!audioContext){
   audioContext=new (window.AudioContext||window.webkitAudioContext)();
  }
@@ -636,13 +637,13 @@ function showDice(result){
 }
 
 function addHistory(result){
- history.unshift([...result]);
- history=history.slice(0,25);
+ rollHistory.unshift([...result]);
+ rollHistory=rollHistory.slice(0,25);
 
  const list=document.getElementById("historyList");
  list.innerHTML="";
 
- history.forEach(item=>{
+ rollHistory.forEach(item=>{
   const row=document.createElement("div");
   row.className="history-item";
 
@@ -664,6 +665,7 @@ function setButtons(disabled){
 
 function activateGold(){
  if(goldActive)return;
+
  goldActive=true;
  document.body.className="gold";
  clearTimeout(goldTimer);
@@ -686,6 +688,7 @@ function randomLucky(result){
 function showLuckyMessage(){
  const message=document.getElementById("luckyMessage");
  message.style.display="block";
+
  setTimeout(()=>{
   message.style.display="none";
  },3000);
@@ -781,7 +784,7 @@ function megaRoll(){
   [...container.children].forEach((die,i)=>{
    die.style.background=result[i];
   });
-   showDice(result);
+  showDice(result);
   addHistory(result);
 
   rolling=false;
@@ -802,6 +805,7 @@ function setBackground(name){
   clearTimeout(goldTimer);
   goldActive=false;
  }
+
  document.body.className=name;
  document.getElementById("colorPickerArea").style.display="none";
 }
@@ -811,6 +815,7 @@ function selectColor(){
   clearTimeout(goldTimer);
   goldActive=false;
  }
+
  document.body.className="custom";
  document.getElementById("colorPickerArea").style.display="block";
 }
@@ -879,6 +884,7 @@ function startMusic(){
 
  function next(){
   if(!document.getElementById("musicToggle").checked)return;
+
   musicNote(melody[musicIndex]);
   musicIndex=(musicIndex+1)%melody.length;
   musicTimer=setTimeout(next,1500);
