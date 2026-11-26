@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[26.11.2026 18:30] ксіла глінаміс @farmbrainrots_bot: <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -62,7 +62,7 @@ button{cursor:pointer;font-weight:bold}
  color:white;
 }
 
-/* DICE AND TABLE */
+/* DICE */
 
 .main-layout{
  display:flex;
@@ -104,7 +104,7 @@ button{cursor:pointer;font-weight:bold}
  box-shadow:0 0 9px white;
 }
 
-/* TABLE */
+/* TRADE TABLE */
 
 .trade-panel{
  width:155px;
@@ -144,7 +144,7 @@ button{cursor:pointer;font-weight:bold}
 .fair-trade{background:#24a64e}
 .no-thanks{background:#ed8a24}
 
-/* BUTTONS */
+/* MAIN BUTTONS */
 
 .main-buttons{
  max-width:320px;
@@ -173,7 +173,10 @@ button{cursor:pointer;font-weight:bold}
  box-shadow:0 0 20px #a64dff77;
 }
 
-.main-btn:disabled{opacity:.5;cursor:default}
+.main-btn:disabled{
+ opacity:.5;
+ cursor:default;
+}
 
 /* HISTORY */
 
@@ -231,8 +234,7 @@ body.custom{background:var(--custom-bg,#65dce8)}
  justify-content:center;
  padding:15px;
 }
-
- .modal-content{
+[26.11.2026 18:30] ксіла глінаміс @farmbrainrots_bot: .modal-content{
  background:#20183e;
  border:1px solid #65dce866;
  border-radius:20px;
@@ -296,7 +298,7 @@ body.custom{background:var(--custom-bg,#65dce8)}
  background:#ffffff15;
 }
 
-/* ROLL STAGE */
+/* NORMAL ROLL ANIMATION */
 
 #rollStage{
  display:none;
@@ -337,7 +339,7 @@ body.custom{background:var(--custom-bg,#65dce8)}
  to{transform:translateY(7px) rotate(5deg)}
 }
 
-/* LUCKY ROLL MESSAGE */
+/* LUCKY MESSAGE */
 
 #luckyMessage{
  display:none;
@@ -351,10 +353,7 @@ body.custom{background:var(--custom-bg,#65dce8)}
  font-weight:1000;
  color:#ffe58a;
  letter-spacing:4px;
- text-shadow:
- 0 0 8px #fff,
- 0 0 18px #ffbf00,
- 0 0 35px #ff9d00;
+ text-shadow:0 0 8px #fff,0 0 18px #ffbf00,0 0 35px #ff9d00;
  animation:luckyGlow .6s ease-in-out infinite alternate;
  pointer-events:none;
 }
@@ -461,12 +460,13 @@ body.custom{background:var(--custom-bg,#65dce8)}
 
  <div class="logo">𝕏𝟘𝕃𝟛𝕂ℤℤ</div>
  <div class="subtitle">✦ D I C E ✦</div>
- <div class="top-buttons">
-  <button class="small-btn" onclick="openModal('settingsModal')">⚙ SETTINGS</button>
-  <button class="small-btn" onclick="openModal('backgroundModal')">🎨 BACKGROUNDS</button>
+[26.11.2026 18:30] ксіла глінаміс @farmbrainrots_bot: <div class="top-buttons">
+  <button class="small-btn" id="settingsButton">⚙ SETTINGS</button>
+  <button class="small-btn" id="backgroundButton">🎨 BACKGROUNDS</button>
  </div>
 
  <div class="main-layout">
+
   <div class="dice-area" id="diceArea">
    <div class="die"><div class="dot"></div></div>
    <div class="die"><div class="dot"></div></div>
@@ -482,11 +482,12 @@ body.custom{background:var(--custom-bg,#65dce8)}
    <div class="trade-item fair-trade">FAIR TRADE</div>
    <div class="trade-item no-thanks">NO THANKS</div>
   </div>
+
  </div>
 
  <div class="main-buttons">
-  <button class="main-btn" id="rollButton" onclick="rollDice()">🎲 ROLL DICE</button>
-  <button class="main-btn mega-btn" id="megaButton" onclick="megaRoll()">⚡ MEGA ROLL</button>
+  <button class="main-btn" id="rollButton">🎲 ROLL DICE</button>
+  <button class="main-btn mega-btn" id="megaButton">⚡ MEGA ROLL</button>
  </div>
 
  <div class="history">
@@ -522,7 +523,7 @@ body.custom{background:var(--custom-bg,#65dce8)}
    <input type="range" id="blurSlider" min="0" max="8" value="0">
   </div>
 
-  <button class="close-btn" onclick="closeModal('settingsModal')">SAVE & CLOSE</button>
+  <button class="close-btn" id="settingsClose">SAVE & CLOSE</button>
  </div>
 </div>
 
@@ -533,29 +534,29 @@ body.custom{background:var(--custom-bg,#65dce8)}
   <h2>🎨 BACKGROUNDS</h2>
 
   <div class="background-grid">
-   <button class="bg-option bg-cosmos" onclick="setBackground('cosmos')">COSMOS</button>
-   <button class="bg-option bg-winter" onclick="setBackground('winter')">WINTER</button>
-   <button class="bg-option bg-summer" onclick="setBackground('summer')">SUMMER</button>
-   <button class="bg-option bg-hell" onclick="setBackground('hell')">HELL</button>
-   <button class="bg-option bg-heaven" onclick="setBackground('heaven')">HEAVEN</button>
-   <button class="bg-option bg-king" onclick="setBackground('king')">KING</button>
-   <button class="bg-option bg-gold" onclick="setBackground('gold')">GOLD</button>
-   <button class="bg-option bg-color" onclick="selectColor()">COLOR BACKGROUND</button>
+   <button class="bg-option bg-cosmos" data-bg="cosmos">COSMOS</button>
+   <button class="bg-option bg-winter" data-bg="winter">WINTER</button>
+   <button class="bg-option bg-summer" data-bg="summer">SUMMER</button>
+   <button class="bg-option bg-hell" data-bg="hell">HELL</button>
+   <button class="bg-option bg-heaven" data-bg="heaven">HEAVEN</button>
+   <button class="bg-option bg-king" data-bg="king">KING</button>
+   <button class="bg-option bg-gold" data-bg="gold">GOLD</button>
+   <button class="bg-option bg-color" id="colorBackgroundButton">COLOR BACKGROUND</button>
   </div>
 
   <div id="colorPickerArea">
    <label>Choose your color:</label>
-   <input type="color" id="backgroundColor" value="#65dce8" oninput="changeCustomColor(this.value)">
+   <input type="color" id="backgroundColor" value="#65dce8">
   </div>
 
-  <button class="close-btn" onclick="closeModal('backgroundModal')">CLOSE</button>
+  <button class="close-btn" id="backgroundClose">CLOSE</button>
  </div>
 </div>
 
 <!-- NORMAL ROLL -->
 
 <div id="rollStage">
- <div class="roll-stage-dice" id="rollStageDice">
+ <div class="roll-stage-dice">
   <div class="stage-die"><div class="dot"></div></div>
   <div class="stage-die"><div class="dot"></div></div>
   <div class="stage-die"><div class="dot"></div></div>
@@ -568,347 +569,438 @@ body.custom{background:var(--custom-bg,#65dce8)}
 <div id="megaStage">
  <div class="mega-title">⚡ MEGA ROLL ⚡</div>
  <div class="mega-dice" id="megaDice"></div>
- <button class="mega-close" id="megaClose" onclick="closeMega()">CONTINUE</button>
+ <button class="mega-close" id="megaClose">CONTINUE</button>
 </div>
 
 <script>
-const colors=[
- "#ff3333","#ff8c00","#ffe600","#24d35b",
- "#16c9e8","#2868ff","#a64dff","#ff4da6"
-];
+"use strict";
 
-const dice=[...document.querySelectorAll(".die")];
+document.addEventListener("DOMContentLoaded",function(){
 
-let rollHistory=[];
-let rolling=false;
-let goldActive=false;
-let goldTimer=null;
-let audioContext=null;
-let musicTimer=null;
-let musicIndex=0;
+ const colors=[
+  "#ff3333","#ff8c00","#ffe600","#24d35b",
+  "#16c9e8","#2868ff","#a64dff","#ff4da6"
+ ];
+
+ const dice=Array.from(document.querySelectorAll(".die"));
+
+ let rollHistory=[];
+ let rolling=false;
+ let goldActive=false;
+ let goldTimer=null;
+ let luckyMessageTimer=null;
+ let audioContext=null;
+ let musicTimer=null;
+ let musicIndex=0;
+
+ const $=function(id){
+  return document.getElementById(id);
+ };
+
+ /* AUDIO */
+
  function getAudio(){
- if(!audioContext){
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
- }
- if(audioContext.state==="suspended")audioContext.resume();
- return audioContext;
-}
+  if(!audioContext){
+   const AudioClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioClass)return null;
+   audioContext=new AudioClass();
+  }
+[26.11.2026 18:30] ксіла глінаміс @farmbrainrots_bot: if(audioContext.state==="suspended"){
+   audioContext.resume();
+  }
 
-function playSound(freq=350,duration=.15){
- if(!document.getElementById("soundToggle").checked)return;
- try{
-  const ctx=getAudio();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  osc.type="sine";
-  osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.10,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start();
-  osc.stop(ctx.currentTime+duration);
- }catch(e){}
-}
-
-function generateRoll(forceFour=false){
- let count;
-
- if(forceFour){
-  count=4;
- }else{
-  const r=Math.random();
-  count=r<.20?2:r<.70?3:4;
+  return audioContext;
  }
 
- const pool=[...colors].sort(()=>Math.random()-.5);
- const selected=pool.slice(0,count);
- const result=[...selected];
+ function playSound(freq,duration){
+  if(!$("soundToggle").checked)return;
 
- while(result.length<4){
-  result.push(selected[Math.floor(Math.random()*selected.length)]);
+  try{
+   const ctx=getAudio();
+   if(!ctx)return;
+
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+
+   osc.type="sine";
+   osc.frequency.value=freq||350;
+
+   gain.gain.setValueAtTime(.10,ctx.currentTime);
+   gain.gain.exponentialRampToValueAtTime(
+    .001,ctx.currentTime+(duration||.15)
+   );
+
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+
+   osc.start();
+   osc.stop(ctx.currentTime+(duration||.15));
+  }catch(error){
+   console.log("Sound error:",error);
+  }
  }
 
- return result.sort(()=>Math.random()-.5);
-}
+ /* GENERATE DICE */
 
-function showDice(result){
- dice.forEach((die,i)=>die.style.background=result[i]);
-}
+ function generateRoll(forceFour){
+  let count;
 
-function addHistory(result){
- rollHistory.unshift([...result]);
- rollHistory=rollHistory.slice(0,25);
+  if(forceFour){
+   count=4;
+  }else{
+   const random=Math.random();
+   count=random<.20?2:random<.70?3:4;
+  }
 
- const list=document.getElementById("historyList");
- list.innerHTML="";
-
- rollHistory.forEach(item=>{
-  const row=document.createElement("div");
-  row.className="history-item";
-
-  item.forEach(color=>{
-   const mini=document.createElement("div");
-   mini.className="mini-die";
-   mini.style.background=color;
-   row.appendChild(mini);
+  const pool=colors.slice().sort(function(){
+   return Math.random()-.5;
   });
 
-  list.appendChild(row);
- });
-}
+  const selected=pool.slice(0,count);
+  const result=selected.slice();
 
-function setButtons(disabled){
- document.getElementById("rollButton").disabled=disabled;
- document.getElementById("megaButton").disabled=disabled;
-}
+  while(result.length<4){
+   result.push(selected[Math.floor(Math.random()*selected.length)]);
+  }
 
-function activateGold(){
- if(goldActive)return;
-
- goldActive=true;
- document.body.className="gold";
- clearTimeout(goldTimer);
-
- goldTimer=setTimeout(()=>{
-  goldActive=false;
-  document.body.className="cosmos";
- },180000);
-}
-
-function randomLucky(result){
- if(Math.random()<.03){
-  result=generateRoll(true);
-  activateGold();
-  showLuckyMessage();
+  return result.sort(function(){
+   return Math.random()-.5;
+  });
  }
- return result;
-}
 
-function showLuckyMessage(){
- const message=document.getElementById("luckyMessage");
- message.style.display="block";
+ function showDice(result){
+  dice.forEach(function(die,index){
+   die.style.backgroundColor=result[index];
+  });
+ }
 
- setTimeout(()=>{
-  message.style.display="none";
- },3000);
-}
+ /* HISTORY */
 
-/* NORMAL ROLL */
+ function addHistory(result){
+  rollHistory.unshift(result.slice());
+  rollHistory=rollHistory.slice(0,25);
 
-function rollDice(){
- if(rolling)return;
+  const list=$("historyList");
+  list.innerHTML="";
 
- rolling=true;
- setButtons(true);
+  rollHistory.forEach(function(item){
+   const row=document.createElement("div");
+   row.className="history-item";
 
- const stage=document.getElementById("rollStage");
- const stageDice=[...document.querySelectorAll(".stage-die")];
+   item.forEach(function(color){
+    const mini=document.createElement("div");
+    mini.className="mini-die";
+    mini.style.backgroundColor=color;
+    row.appendChild(mini);
+   });
 
- stage.style.display="flex";
+   list.appendChild(row);
+  });
+ }
 
- stageDice.forEach(die=>{
-  die.style.background="#858585";
-  die.classList.add("rolling-wobble");
- });
+ /* BUTTON LOCK */
 
- playSound(240,.4);
+ function setButtons(disabled){
+  $("rollButton").disabled=disabled;
+  $("megaButton").disabled=disabled;
+ }
 
- let counter=0;
+ /* GOLD BACKGROUND */
 
- const animation=setInterval(()=>{
-  playSound(280+counter*20,.08);
-  counter++;
- },180);
+ function activateGold(){
+  clearTimeout(goldTimer);
+  goldActive=true;
+  document.body.className="gold";
 
- setTimeout(()=>{
-  clearInterval(animation);
+  goldTimer=setTimeout(function(){
+   goldActive=false;
+   document.body.className="cosmos";
+  },180000);
+ }
 
-  const result=randomLucky(generateRoll());
+ /* LUCKY ROLL */
 
-  stageDice.forEach((die,i)=>{
-   die.classList.remove("rolling-wobble");
-   die.style.background=result[i];
+ function showLuckyMessage(){
+  const message=$("luckyMessage");
+
+  clearTimeout(luckyMessageTimer);
+  message.style.display="block";
+
+  luckyMessageTimer=setTimeout(function(){
+   message.style.display="none";
+  },3000);
+ }
+
+ function randomLucky(result){
+  if(Math.random()<.03){
+   result=generateRoll(true);
+   activateGold();
+   showLuckyMessage();
+  }
+
+  return result;
+ }
+
+ /* NORMAL ROLL */
+
+ function rollDice(){
+  if(rolling)return;
+
+  rolling=true;
+  setButtons(true);
+
+  const stage=$("rollStage");
+  const stageDice=Array.from(document.querySelectorAll(".stage-die"));
+
+  stage.style.display="flex";
+
+  stageDice.forEach(function(die){
+   die.style.backgroundColor="#858585";
+   die.classList.add("rolling-wobble");
   });
 
-  playSound(650,.25);
+  playSound(240,.4);
 
-  setTimeout(()=>{
-   stage.style.display="none";
+  let counter=0;
+
+  const animation=setInterval(function(){
+   playSound(280+counter*20,.08);
+   counter++;
+  },180);
+
+  setTimeout(function(){
+   clearInterval(animation);
+
+   const result=randomLucky(generateRoll());
+
+   stageDice.forEach(function(die,index){
+    die.classList.remove("rolling-wobble");
+    die.style.backgroundColor=result[index];
+   });
+
+   playSound(650,.25);
+
+   setTimeout(function(){
+    stage.style.display="none";
+    showDice(result);
+    addHistory(result);
+
+    rolling=false;
+    setButtons(false);
+   },350);
+
+  },1050);
+ }
+
+ /* MEGA ROLL */
+
+ function megaRoll(){
+  if(rolling)return;
+
+  rolling=true;
+  setButtons(true);
+
+  const stage=$("megaStage");
+  const container=$("megaDice");
+  const close=$("megaClose");
+
+  stage.style.display="flex";
+  container.innerHTML="";
+  close.style.display="none";
+
+  let result=generateRoll(false);
+
+  result.forEach(function(color,index){
+   const die=document.createElement("div");
+   die.className="mega-die";
+   die.style.backgroundColor="#858585";
+
+   const dot=document.createElement("div");
+   dot.className="dot";
+[26.11.2026 18:30] ксіла глінаміс @farmbrainrots_bot: die.appendChild(dot);
+   container.appendChild(die);
+
+   setTimeout(function(){
+    die.classList.add("show");
+    playSound(300+index*130,.2);
+   },500+index*650);
+  });
+
+  setTimeout(function(){
+   result=randomLucky(result);
+
+   Array.from(container.children).forEach(function(die,index){
+    die.style.backgroundColor=result[index];
+   });
+
    showDice(result);
    addHistory(result);
+
    rolling=false;
    setButtons(false);
-  },350);
+   close.style.display="block";
 
- },1050);
-}
+   playSound(750,.35);
+  },3400);
+ }
 
-/* MEGA ROLL */
+ function closeMega(){
+  if(rolling)return;
+  $("megaStage").style.display="none";
+ }
 
-function megaRoll(){
- if(rolling)return;
+ /* BACKGROUNDS */
 
- rolling=true;
- setButtons(true);
+ function setBackground(name){
+  if(name!=="gold"){
+   clearTimeout(goldTimer);
+   goldActive=false;
+  }
 
- const stage=document.getElementById("megaStage");
- const container=document.getElementById("megaDice");
- const close=document.getElementById("megaClose");
+  document.body.className=name;
+  $("colorPickerArea").style.display="none";
+ }
 
- stage.style.display="flex";
- container.innerHTML="";
- close.style.display="none";
+ function selectColor(){
+  clearTimeout(goldTimer);
+  goldActive=false;
 
- let result=generateRoll();
+  document.body.className="custom";
+  $("colorPickerArea").style.display="block";
+ }
 
- result.forEach((color,i)=>{
-  const die=document.createElement("div");
-  die.className="mega-die";
-  die.style.background="#858585";
+ function changeCustomColor(color){
+  document.body.style.setProperty("--custom-bg",color);
+ }
 
-  const dot=document.createElement("div");
-  dot.className="dot";
-  die.appendChild(dot);
-  container.appendChild(die);
+ /* MODALS */
 
-  setTimeout(()=>{
-   die.classList.add("show");
-   playSound(300+i*130,.2);
-  },500+i*650);
+ function openModal(id){
+  $(id).style.display="flex";
+ }
+
+ function closeModal(id){
+  $(id).style.display="none";
+ }
+
+ /* BRIGHTNESS */
+
+ $("brightnessSlider").addEventListener("input",function(event){
+  const value=Number(event.target.value);
+
+  $("brightnessValue").textContent=value;
+  $("app").style.filter="brightness("+value/100+")";
  });
 
- setTimeout(()=>{
-  result=randomLucky(result);
+ /* BLUR */
 
-  [...container.children].forEach((die,i)=>{
-   die.style.background=result[i];
+ $("blurSlider").addEventListener("input",function(event){
+  const value=Number(event.target.value);
+
+  $("blurValue").textContent=value;
+
+  document.querySelectorAll(
+   ".logo,.subtitle,.top-buttons,.trade-panel,.main-buttons,.history"
+  ).forEach(function(element){
+   element.style.filter="blur("+value+"px)";
   });
-  showDice(result);
-  addHistory(result);
-
-  rolling=false;
-  setButtons(false);
-  close.style.display="block";
-  playSound(750,.35);
- },3400);
-}
-
-function closeMega(){
- document.getElementById("megaStage").style.display="none";
-}
-
-// BACKGROUNDS
-
-function setBackground(name){
- if(goldActive && name!=="gold"){
-  clearTimeout(goldTimer);
-  goldActive=false;
- }
-
- document.body.className=name;
- document.getElementById("colorPickerArea").style.display="none";
-}
-
-function selectColor(){
- if(goldActive){
-  clearTimeout(goldTimer);
-  goldActive=false;
- }
-
- document.body.className="custom";
- document.getElementById("colorPickerArea").style.display="block";
-}
-
-function changeCustomColor(color){
- document.body.style.setProperty("--custom-bg",color);
-}
-
-// MODALS
-
-function openModal(id){
- document.getElementById(id).style.display="flex";
-}
-
-function closeModal(id){
- document.getElementById(id).style.display="none";
-}
-
-// BRIGHTNESS AND BLUR
-
-document.getElementById("brightnessSlider").addEventListener("input",e=>{
- const value=Number(e.target.value);
- document.getElementById("brightnessValue").textContent=value;
- document.getElementById("app").style.filter=brightness(${value/100});
-});
-
-document.getElementById("blurSlider").addEventListener("input",e=>{
- const value=Number(e.target.value);
- document.getElementById("blurValue").textContent=value;
-
- document.querySelectorAll(
-  ".logo,.subtitle,.top-buttons,.trade-panel,.main-buttons,.history"
- ).forEach(el=>{
-  el.style.filter=blur(${value}px);
  });
-});
 
-// MUSIC
+ /* MUSIC */
 
-const melody=[
- 261.63,329.63,392,329.63,
- 293.66,349.23,440,349.23,
- 261.63,329.63,392,523.25,
- 392,349.23,293.66,261.63
-];
+ const melody=[
+  261.63,329.63,392,329.63,
+  293.66,349.23,440,349.23,
+  261.63,329.63,392,523.25,
+  392,349.23,293.66,261.63
+ ];
 
-function musicNote(freq){
- try{
-  const ctx=getAudio();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  osc.type="sine";
-  osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.0001,ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(.035,ctx.currentTime+.2);
-  gain.gain.linearRampToValueAtTime(.0001,ctx.currentTime+1.4);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start();
-  osc.stop(ctx.currentTime+1.5);
- }catch(e){}
-}
+ function musicNote(freq){
+  try{
+   const ctx=getAudio();
+   if(!ctx)return;
 
-function startMusic(){
- stopMusic();
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
 
- function next(){
-  if(!document.getElementById("musicToggle").checked)return;
+   osc.type="sine";
+   osc.frequency.value=freq;
 
-  musicNote(melody[musicIndex]);
-  musicIndex=(musicIndex+1)%melody.length;
-  musicTimer=setTimeout(next,1500);
+   gain.gain.setValueAtTime(.0001,ctx.currentTime);
+   gain.gain.linearRampToValueAtTime(.035,ctx.currentTime+.2);
+   gain.gain.linearRampToValueAtTime(.0001,ctx.currentTime+1.4);
+
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+
+   osc.start();
+   osc.stop(ctx.currentTime+1.5);
+  }catch(error){
+   console.log("Music error:",error);
+  }
  }
 
- next();
-}
+ function stopMusic(){
+  clearTimeout(musicTimer);
+ }
 
-function stopMusic(){
- clearTimeout(musicTimer);
-}
+ function startMusic(){
+  stopMusic();
 
-document.getElementById("musicToggle").addEventListener("change",e=>{
- if(e.target.checked)startMusic();
- else stopMusic();
-});
+  function next(){
+   if(!$("musicToggle").checked)return;
 
-// CLOSE MODALS
+   musicNote(melody[musicIndex]);
+   musicIndex=(musicIndex+1)%melody.length;
 
-document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{
-  if(e.target===modal)modal.style.display="none";
+   musicTimer=setTimeout(next,1500);
+  }
+
+  next();
+ }
+
+ /* BUTTON EVENTS */
+
+ $("settingsButton").addEventListener("click",function(){
+  openModal("settingsModal");
  });
-});
-</script>
-</body>
-</html>
+
+ $("backgroundButton").addEventListener("click",function(){
+  openModal("backgroundModal");
+ });
+
+ $("settingsClose").addEventListener("click",function(){
+  closeModal("settingsModal");
+ });
+
+ $("backgroundClose").addEventListener("click",function(){
+  closeModal("backgroundModal");
+ });
+
+ $("rollButton").addEventListener("click",rollDice);
+ $("megaButton").addEventListener("click",megaRoll);
+ $("megaClose").addEventListener("click",closeMega);
+
+ document.querySelectorAll("[data-bg]").forEach(function(button){
+  button.addEventListener("click",function(){
+   setBackground(button.dataset.bg);
+  });
+ });
+
+ $("colorBackgroundButton").addEventListener("click",selectColor);
+
+ $("backgroundColor").addEventListener("input",function(event){
+  changeCustomColor(event.target.value);
+ });
+
+ $("musicToggle").addEventListener("change",function(event){
+  if(event.target.checked){
+   startMusic();
+  }else{
+   stopMusic();
+  }
+ });
+
+ /* CLOSE MODALS BY CLICKING OUTSIDE */
+
+ docu
